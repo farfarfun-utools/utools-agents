@@ -38,7 +38,7 @@ description: 开发或发布 farfarfun-utools 组织的 uTools 插件时，检�
 | --- | --- |
 | 新插件 | 仓库与 README、品牌图、`utools/plugin.json`、入口实现、根目录 `build.sh`、测试/CI、截图、身份配置与发布链路、两个组织索引、`packages` 清单及页面 |
 | 显示名/功能/唤起词变化 | `pluginName`、`description`、`features`、入口路由、界面文字、README、截图文案、组织索引、`packages` 的 `app` 与页面文案 |
-| 图标或界面变化 | `farfarfun/.github/brand` 品牌源及导出图、插件仓库的 `utools/` 图标、界面与 README 引用、截图脚本/PNG、`packages` 页面截图链接与说明 |
+| 图标或界面变化 | `farfarfun/farfarfun-web/brand` 品牌源及导出图、插件仓库的 `utools/` 图标、界面与 README 引用、截图脚本/PNG、`packages` 页面截图链接与说明 |
 | 存储/联网变化 | 数据迁移与恢复测试、权限与校验、README 隐私说明、组织索引“数据在哪”、包页相关文案 |
 | 版本/正式发布 | `package.json` 的 `@farfarfun/*` 包名及版本、`plugin.json` 版本、锁文件（依仓库工具）、`vX.Y.Z` tag、CI/Release、UPXS 文件名、`SHA256SUMS`、Release 说明及页面下载状态 |
 
@@ -49,7 +49,7 @@ description: 开发或发布 farfarfun-utools 组织的 uTools 插件时，检�
 - 将实际界面 PNG 放在插件仓库 `docs/screenshots/`，用可复现的演示数据生成；不要含真实密钥、API Key 或私人资料。视觉变更后更新受影响截图和 README 引用。现有 Vue 插件多用 `scripts/screenshots.mjs` 与共享截图工作流；可复用 `utools-shots` 的既有脚本，原生插件按自己的页面制作真实截图。
 - 新增、删除、改名或调整插件职责时，同步 `farfarfun-utools/utools-plugins/README.md` 索引表和 `farfarfun-utools/.github/profile/README.md` 插件总览。检查显示名、唤起方式、数据位置、品牌 64 px 图 URL、产品页链接。
 - 在 `farfarfun/packages/packages.toml` 添加 `[[source]]`，`repo = "farfarfun-utools/<仓库名>"`、`keep = 3`、`[source.utools]` 的 `app` 和英文 `desc`。`app` 对应 uTools 显示名；仅在确实上架插件市场时设置 `store = true`。uTools 插件不进入 APT/Homebrew。
-- 在 `farfarfun/packages/site/pages/<仓库名>.toml` 写中英名称、标语、简介、功能点、安装说明，以及指向插件仓库 PNG 的 `[[shots]]`（含中英 `alt`）。页面文件不是站点展示的技术前提，但组织现有 7 个包页都维护了它；新插件按这条产品展示约定补齐。字段和自检以 `farfarfun/packages/docs/package-spec.md` 为准。
+- 在 `farfarfun/packages/site/pages/<仓库名>.toml` 写中英名称、标语、简介、功能点，以及指向插件仓库 PNG 的 `[[shots]]`（含中英 `alt`）。安装区由站点根据 UPXS 自动生成，未上架插件无需填写商店安装入口。字段和自检以 `farfarfun/packages/docs/package-spec.md` 为准。
 - 包站点只索引正式 GitHub Release 的附件，不复制插件源码，也不替插件打包。首次接入和发版后在 `packages` 工作流中检查页面、截图和 `.upxs` 下载；站点定时扫描新 Release，需立刻刷新可手动触发其 `build.yml`。
 
 ## CI 与发布
